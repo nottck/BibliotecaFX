@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.biblioteca.controller.RecursoFormController"
+      prefWidth="500" spacing="14" stylesheets="@biblioteca.css" styleClass="form">
+    <padding><Insets top="25" right="28" bottom="25" left="28"/></padding>
+    <Label fx:id="lblTitulo" text="Registrar recurso" styleClass="section-title"/>
+    <GridPane hgap="14" vgap="11">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+            <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+        </columnConstraints>
+        <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="0">
+            <Label text="Código" styleClass="field-label"/>
+            <TextField fx:id="txtCodigo" promptText="Ej. LIB-001"/>
+        </VBox>
+        <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="1">
+            <Label text="Tipo" styleClass="field-label"/>
+            <ComboBox fx:id="cmbTipo" maxWidth="Infinity"/>
+        </VBox>
+        <VBox spacing="4" GridPane.rowIndex="1" GridPane.columnIndex="0" GridPane.columnSpan="2">
+            <Label text="Título" styleClass="field-label"/>
+            <TextField fx:id="txtTitulo" promptText="Nombre de la publicación"/>
+        </VBox>
+        <VBox spacing="4" GridPane.rowIndex="2" GridPane.columnIndex="0" GridPane.columnSpan="2">
+            <Label text="Autor o editorial" styleClass="field-label"/>
+            <TextField fx:id="txtAutor" promptText="Autor o editorial responsable"/>
+        </VBox>
+        <VBox spacing="4" GridPane.rowIndex="3" GridPane.columnIndex="0">
+            <Label text="Año de publicación" styleClass="field-label"/>
+            <TextField fx:id="txtAnio" promptText="Ej. 2020"/>
+        </VBox>
+        <VBox spacing="4" GridPane.rowIndex="3" GridPane.columnIndex="1">
+            <Label text="Stock" styleClass="field-label"/>
+            <TextField fx:id="txtStock" promptText="Ej. 5"/>
+        </VBox>
+        <VBox spacing="4" GridPane.rowIndex="4" GridPane.columnIndex="0" GridPane.columnSpan="2">
+            <Label text="Categoría" styleClass="field-label"/>
+            <ComboBox fx:id="cmbCategoria" maxWidth="Infinity" promptText="Seleccionar categoría"/>
+        </VBox>
+    </GridPane>
+    <Label fx:id="lblError" wrapText="true" minHeight="42" maxWidth="Infinity" styleClass="error-message"/>
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button fx:id="btnCancelar" text="Cancelar" onAction="#cancelar"/>
+        <Button fx:id="btnGuardar" text="Guardar recurso" onAction="#guardar" styleClass="primary-button"/>
+    </HBox>
+</VBox>
