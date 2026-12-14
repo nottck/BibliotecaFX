@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.biblioteca.controller.MainController"
+            prefWidth="1120" prefHeight="690" stylesheets="@biblioteca.css" styleClass="app">
+    <top>
+        <VBox spacing="18" styleClass="header">
+            <padding><Insets top="25" right="30" bottom="24" left="30"/></padding>
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="BibliotecaFX" styleClass="brand"/>
+                    <Label text="Gestión del catálogo bibliográfico" styleClass="subtitle"/>
+                </VBox>
+                <Button fx:id="btnCategorias" text="Categorías" onAction="#gestionarCategorias" styleClass="light-button"/>
+                <Button fx:id="btnActualizar" text="Actualizar" onAction="#actualizar" styleClass="light-button"/>
+            </HBox>
+            <HBox spacing="14">
+                <VBox spacing="5" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="stat-card">
+                    <Label text="Recursos registrados" styleClass="stat-label"/>
+                    <Label fx:id="lblTotal" text="0" styleClass="stat-value"/>
+                </VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="stat-card">
+                    <Label text="Ejemplares en catálogo" styleClass="stat-label"/>
+                    <Label fx:id="lblEjemplares" text="0" styleClass="stat-value"/>
+                </VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="stat-card">
+                    <Label text="Recursos disponibles" styleClass="stat-label"/>
+                    <Label fx:id="lblDisponibles" text="0" styleClass="stat-value"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <VBox spacing="14" styleClass="content">
+            <padding><Insets top="23" right="30" bottom="15" left="30"/></padding>
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="Catálogo" styleClass="section-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="btnNuevo" text="+ Nuevo recurso" onAction="#nuevo" styleClass="primary-button"/>
+                <Button fx:id="btnEditar" text="Editar" onAction="#editar"/>
+                <Button fx:id="btnEliminar" text="Eliminar" onAction="#eliminar" styleClass="danger-button"/>
+            </HBox>
+            <TextField fx:id="txtBuscar" promptText="Buscar por código, título, autor, tipo, categoría o año..." prefHeight="42"/>
+            <TableView fx:id="tablaRecursos" VBox.vgrow="ALWAYS" prefHeight="360">
+                <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/></columnResizePolicy>
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" minWidth="85" prefWidth="100"/>
+                    <TableColumn fx:id="colTitulo" text="Título" minWidth="130" prefWidth="210"/>
+                    <TableColumn fx:id="colAutor" text="Autor / editorial" minWidth="110" prefWidth="165"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" minWidth="75" prefWidth="90"/>
+                    <TableColumn fx:id="colAnio" text="Año" minWidth="58" prefWidth="70"/>
+                    <TableColumn fx:id="colCategoria" text="Categoría" minWidth="110" prefWidth="145"/>
+                    <TableColumn fx:id="colStock" text="Stock" minWidth="62" prefWidth="72"/>
+                    <TableColumn fx:id="colPlazo" text="Préstamo (días)" minWidth="115" prefWidth="128"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+    <bottom>
+        <HBox spacing="8" alignment="CENTER_LEFT" styleClass="statusbar">
+            <padding><Insets top="11" right="30" bottom="14" left="30"/></padding>
+            <Label fx:id="lblEstado" text="Catálogo listo"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="SQLite · Inventario local" styleClass="muted"/>
+        </HBox>
+    </bottom>
+</BorderPane>

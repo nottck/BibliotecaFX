@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.biblioteca.controller.CategoriaController"
+      prefWidth="570" prefHeight="510" spacing="13" stylesheets="@biblioteca.css" styleClass="form">
+    <padding><Insets top="25" right="28" bottom="25" left="28"/></padding>
+    <Label text="Categorías" styleClass="section-title"/>
+    <TableView fx:id="tablaCategorias" VBox.vgrow="ALWAYS" prefHeight="240">
+        <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/></columnResizePolicy>
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="70" maxWidth="90"/>
+            <TableColumn fx:id="colNombre" text="Nombre" prefWidth="430"/>
+        </columns>
+    </TableView>
+    <Label text="Nombre de la categoría" styleClass="field-label"/>
+    <TextField fx:id="txtNombre" promptText="Ej. Arte y cultura"/>
+    <HBox spacing="9" alignment="CENTER_LEFT">
+        <Button fx:id="btnAgregar" text="Agregar" onAction="#agregar" styleClass="primary-button"/>
+        <Button fx:id="btnGuardar" text="Guardar cambios" onAction="#guardar"/>
+        <Button fx:id="btnEliminar" text="Eliminar" onAction="#eliminar" styleClass="danger-button"/>
+        <Button fx:id="btnLimpiar" text="Limpiar" onAction="#limpiar"/>
+    </HBox>
+    <Label fx:id="lblMensaje" wrapText="true" minHeight="36" maxWidth="Infinity" styleClass="muted"/>
+    <HBox alignment="CENTER_RIGHT">
+        <Button fx:id="btnCerrar" text="Cerrar" onAction="#cerrar"/>
+    </HBox>
+</VBox>
