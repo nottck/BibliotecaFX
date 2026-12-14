@@ -1,0 +1,28 @@
+digraph MER {
+    graph [bgcolor="#f4f7f9", rankdir=LR, pad="0.28", nodesep="0.8", ranksep="1.05",
+           labelloc="t", label=<<FONT POINT-SIZE="22"><B>Modelo entidad-relación · BibliotecaFX</B></FONT><BR/><FONT POINT-SIZE="12">Esquema relacional normalizado a tercera forma normal (3FN)</FONT>>, fontname="DejaVu Sans"];
+    node [shape=plain, fontname="DejaVu Sans", fontsize=12];
+    edge [fontname="DejaVu Sans", fontsize=12, color="#24756c", penwidth=1.8, arrowsize=0.8];
+
+    categoria [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#254e60" BGCOLOR="white">
+      <TR><TD COLSPAN="3" BGCOLOR="#17394a" ALIGN="LEFT"><FONT COLOR="white"><B>CATEGORIA</B></FONT></TD></TR>
+      <TR><TD BGCOLOR="#e5edf1"><B>Clave</B></TD><TD BGCOLOR="#e5edf1"><B>Atributo</B></TD><TD BGCOLOR="#e5edf1"><B>Tipo</B></TD></TR>
+      <TR><TD ALIGN="LEFT">PK</TD><TD PORT="id" ALIGN="LEFT">id</TD><TD ALIGN="LEFT">INTEGER</TD></TR>
+      <TR><TD ALIGN="LEFT">UQ</TD><TD ALIGN="LEFT">nombre</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+    </TABLE>>];
+    recurso [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#254e60" BGCOLOR="white">
+      <TR><TD COLSPAN="3" BGCOLOR="#17394a" ALIGN="LEFT"><FONT COLOR="white"><B>RECURSO</B></FONT></TD></TR>
+      <TR><TD BGCOLOR="#e5edf1"><B>Clave</B></TD><TD BGCOLOR="#e5edf1"><B>Atributo</B></TD><TD BGCOLOR="#e5edf1"><B>Tipo</B></TD></TR>
+      <TR><TD ALIGN="LEFT">PK</TD><TD ALIGN="LEFT">id</TD><TD ALIGN="LEFT">INTEGER</TD></TR>
+      <TR><TD ALIGN="LEFT">UQ</TD><TD ALIGN="LEFT">codigo</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">titulo</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">autor</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">anio</TD><TD ALIGN="LEFT">INTEGER</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">stock</TD><TD ALIGN="LEFT">INTEGER</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">tipo</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+      <TR><TD ALIGN="LEFT">FK</TD><TD PORT="categoria_id" ALIGN="LEFT">categoria_id</TD><TD ALIGN="LEFT">INTEGER</TD></TR>
+    </TABLE>>];
+    categoria:id:e -> recurso:categoria_id:w [dir=both, arrowtail=teetee, arrowhead=crowodot, label="clasifica", taillabel="1", headlabel="0..N", labeldistance=1.4];
+}
