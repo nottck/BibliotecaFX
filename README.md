@@ -1,5 +1,7 @@
 # BibliotecaFX
 
+**Integrante:** Nick Vilbrun
+
 Aplicación de escritorio para administrar el catálogo de una biblioteca. Permite registrar, consultar, actualizar y eliminar libros, revistas y categorías, buscar recursos en tiempo real y controlar la disponibilidad del catálogo.
 
 ## Tecnologías
