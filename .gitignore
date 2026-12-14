@@ -1,0 +1,12 @@
+target/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+data/
+*.db
+*.db-wal
+*.db-shm
+*.log
+.DS_Store
